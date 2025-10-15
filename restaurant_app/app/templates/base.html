@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Restaurant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="{{ url_for('main.home') }}" class="brand">Restaurant</a>
+      <div class="nav-links">
+        <a href="{{ url_for('menu.list_menu') }}">Menu</a>
+        <a href="{{ url_for('menu.view_cart') }}">Cart</a>
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('orders.history') }}">My Orders</a>
+          {% if current_user.is_admin %}
+            <a href="{{ url_for('admin.dashboard') }}">Admin</a>
+          {% endif %}
+          <form action="{{ url_for('auth.logout') }}" method="post" class="inline-form">
+            <button type="submit" class="linklike">Logout</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}">Login</a>
+          <a href="{{ url_for('auth.register') }}">Sign up</a>
+        {% endif %}
+      </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">© {{ 2025 }} Simple Restaurant</footer>
+  </body>
+</html>

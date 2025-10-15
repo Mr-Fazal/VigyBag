@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Welcome to Simple Restaurant</h1>
+  <p>Browse our delicious menu and place your order!</p>
+  <p>
+    <a class="btn" href="{{ url_for('menu.list_menu') }}">View Menu</a>
+    <a class="btn secondary" href="{{ url_for('menu.view_cart') }}">View Cart ({{ total_items }})</a>
+  </p>
+{% endblock %}

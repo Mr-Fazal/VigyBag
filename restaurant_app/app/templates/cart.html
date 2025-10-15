@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Your Cart</h2>
+  {% if not lines %}
+    <p>Your cart is empty.</p>
+  {% else %}
+    <form method="post" action="{{ url_for('menu.update_cart') }}">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for line in lines %}
+            <tr>
+              <td>{{ line.item.name }}</td>
+              <td>${{ '%.2f' | format(line.item.price) }}</td>
+              <td>
+                <input name="qty_{{ line.item.id }}" type="number" min="0" value="{{ line.quantity }}" />
+              </td>
+              <td>${{ '%.2f' | format(line.line_total) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="cart-actions">
+        <div class="total">Grand Total: ${{ '%.2f' | format(total) }}</div>
+        <div>
+          <button class="btn secondary" type="submit">Update</button>
+        </div>
+      </div>
+    </form>
+    <div class="cart-actions">
+      <form method="post" action="{{ url_for('menu.clear_cart') }}">
+        <button class="btn danger" type="submit">Clear Cart</button>
+      </form>
+      <form method="post" action="{{ url_for('orders.checkout') }}">
+        <button class="btn" type="submit">Checkout</button>
+      </form>
+    </div>
+  {% endif %}
+{% endblock %}

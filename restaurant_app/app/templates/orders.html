@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>My Orders</h2>
+  {% if not orders %}
+    <p>No orders yet.</p>
+  {% else %}
+    <div class="stack">
+      {% for order in orders %}
+        <div class="order-card">
+          <div class="order-header">
+            <div>Order #{{ order.id }}</div>
+            <div>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+            <div class="badge">{{ order.status }}</div>
+          </div>
+          <ul>
+            {% for item in order.items %}
+              <li>{{ item.quantity }} × {{ item.menu_item.name }} — ${{ '%.2f' | format(item.unit_price * item.quantity) }}</li>
+            {% endfor %}
+          </ul>
+          <div class="total">Total: ${{ '%.2f' | format(order.total_amount) }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}
