@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Admin</h2>
+  <div class="grid two">
+    <div>
+      <h3>Create Category</h3>
+      <form method="post" action="{{ url_for('admin.create_category') }}">
+        <label>Name <input type="text" name="name" required /></label>
+        <button class="btn" type="submit">Create</button>
+      </form>
+    </div>
+    <div>
+      <h3>Create Menu Item</h3>
+      <form method="post" action="{{ url_for('admin.create_item') }}">
+        <label>Name <input type="text" name="name" required /></label>
+        <label>Description <input type="text" name="description" /></label>
+        <label>Price <input type="number" name="price" min="0" step="0.01" required /></label>
+        <label>Category
+          <select name="category_id" required>
+            {% for c in categories %}
+              <option value="{{ c.id }}">{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label><input type="checkbox" name="is_available" checked /> Available</label>
+        <button class="btn" type="submit">Create</button>
+      </form>
+    </div>
+  </div>
+
+  <h3>All Items</h3>
+  <table class="table">
+    <thead>
+      <tr><th>Name</th><th>Category</th><th>Price</th><th>Available</th></tr>
+    </thead>
+    <tbody>
+      {% for i in items %}
+        <tr>
+          <td>{{ i.name }}</td>
+          <td>{{ i.category.name }}</td>
+          <td>${{ '%.2f' | format(i.price) }}</td>
+          <td>{{ 'Yes' if i.is_available else 'No' }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
